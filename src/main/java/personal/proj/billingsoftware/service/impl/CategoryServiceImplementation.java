@@ -47,4 +47,11 @@ public class CategoryServiceImplementation implements CategoryService{
 	.collect(Collectors.toList());
 	}
 
+	@Override
+	public void delete(String categoryId) {
+		CategoryEntity existingCategory= categoryRespository.findByCategoryId(categoryId)
+				.orElseThrow(()->new RuntimeException("Category Not Found "+categoryId));
+		categoryRespository.delete(existingCategory);
+	}
+
 }

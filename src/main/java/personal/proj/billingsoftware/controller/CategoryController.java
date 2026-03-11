@@ -2,16 +2,12 @@ package personal.proj.billingsoftware.controller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.web.server.ResponseStatusException;
 import personal.proj.billingsoftware.io.CategoryRequest;
 import personal.proj.billingsoftware.io.CategoryResponse;
 import personal.proj.billingsoftware.service.CategoryService;
@@ -34,6 +30,17 @@ public class CategoryController {
 	@ResponseStatus(code = HttpStatus.OK)
 	public List<CategoryResponse> fetchCategories(){
 		return categoryService.read();
+	}
+
+	@DeleteMapping("/{categoryId}")
+	public void remove(@PathVariable String categoryId){
+		try{
+			categoryService.delete(categoryId);
+		}
+		catch(Exception e){
+			throw new ResponseStatusException(HttpStatus.NOT_FOUND,e.getMessage());
+		}
+
 	}
 
 }
